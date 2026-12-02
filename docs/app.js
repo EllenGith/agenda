@@ -18,6 +18,7 @@ const langeDag = s => `${hoofd(DAGEN[weekdag(s)])} ${datum(s).getDate()} ${MAAND
 
 // ---- toestand ----
 let sleutel = "", ik = null, week = maandag(vandaag()), dagZicht = null;
+let maandZicht = null;            // eerste dag van de getoonde maand
 let blokken = {};               // "mama|2026-12-02" -> [{van, tot, notitie}]
 let wachtrij = Promise.resolve(), bezig = 0, versie = 0;
 let veeg = null, kaart = null, verborgenSinds = 0;
@@ -95,8 +96,26 @@ function el(tag, klasse, tekst) {
 }
 const plaats = (e, van, tot) => { e.style.top = van / VAKJES * 100 + "%"; e.style.height = (tot - van) / VAKJES * 100 + "%"; return e; };
 
+function tekenMaand() {
+  const nu = vandaag(), d = datum(maandZicht), begin = maandag(maandZicht), r = $("rooster");
+  r.className = "maand";
+  r.replaceChildren(...DAGEN.map(n => el("span", "", n.slice(0, 2))), ...Array.from({ length: 42 }, (_, i) => {
+    const dag = plus(begin, i);
+    const k = el("button", (datum(dag).getMonth() === d.getMonth() ? "" : "buiten") + (dag === nu ? " nu" : ""), datum(dag).getDate());
+    k.setAttribute("aria-label", langeDag(dag));
+    k.onclick = () => { maandZicht = null; dagZicht = dag; week = maandag(dag); versie++; teken(); laad(); };
+    return k;
+  }));
+  $("titel").replaceChildren(hoofd(MAAND[d.getMonth()]), el("small", "", d.getFullYear()));
+  $("uitleg").textContent = "Tik op een dag.";
+  $("maand").hidden = $("herinner").hidden = true;
+  $("terug").hidden = false; $("terug").textContent = "Terug";
+}
+
 function teken() {
   if (!ik || veeg) return;
+  if (maandZicht) return tekenMaand();
+  $("maand").hidden = false;
   const nu = vandaag(), r = $("rooster"), dagen = dagZicht ? [dagZicht] : DAGEN.map((_, i) => plus(week, i));
   r.className = dagZicht ? "groot" : "";
   const uren = el("div", "uren"), kop = el("div", "kop", "x"), as = el("div", "as");
@@ -135,7 +154,7 @@ function teken() {
   }
   const u = $("uitleg");
   if (dagZicht) u.replaceChildren("Veeg in de kolom ", el("b", "", NAAM[ik]), ".");
-  else u.replaceChildren(el("b", "", "M"), " = Mama, ", el("b", "", "E"), " = Ellen. Tik op een dag om groot te zien.");
+  else u.replaceChildren(el("b", "", "M"), " = Mama", el("br"), el("b", "", "E"), " = Ellen");
   const terug = $("terug");
   terug.hidden = !dagZicht && week === maandag(nu);
   $("herinner").hidden = !terug.hidden || haal("herinnering") === "ja";
@@ -262,13 +281,19 @@ $("herinner").onclick = () => meld("Staat de herinnering in je gsm-agenda?", "Ja
 
 // ---- bladeren ----
 function blader(n) {
+  if (maandZicht) { const d = datum(maandZicht); maandZicht = iso(new Date(d.getFullYear(), d.getMonth() + n, 1)); return teken(); }
   if (dagZicht) { dagZicht = plus(dagZicht, n); if (maandag(dagZicht) === week) return teken(); week = maandag(dagZicht); }
   else week = plus(week, 7 * n);
   versie++; teken(); laad();
 }
 $("vorige").onclick = () => blader(-1);
 $("volgende").onclick = () => blader(1);
+$("maand").onclick = () => {
+  const nu = vandaag(), dag = dagZicht || (week === maandag(nu) ? nu : week);
+  maandZicht = dag.slice(0, 8) + "01"; teken();
+};
 $("terug").onclick = () => {
+  if (maandZicht) { maandZicht = null; return teken(); }
   if (dagZicht) { dagZicht = null; return teken(); }
   week = maandag(vandaag()); versie++; teken(); laad();
 };
@@ -295,7 +320,7 @@ function start() {
 addEventListener("hashchange", () => { if (location.hash.slice(1) !== sleutel) start(); });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) { verborgenSinds = Date.now(); return bewaarKaart(); }
-  if (Date.now() - verborgenSinds > 36e5 && !kaart) { dagZicht = null; week = maandag(vandaag()); versie++; }
+  if (Date.now() - verborgenSinds > 36e5 && !kaart) { dagZicht = maandZicht = null; week = maandag(vandaag()); versie++; }
   teken(); laad();
 });
 setInterval(() => { if (!document.hidden) laad(); }, 15000);
