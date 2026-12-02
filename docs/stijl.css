@@ -1,7 +1,7 @@
 /* Hele week past op één gsm-scherm: vegen = kleuren, nooit scrollen. */
 :root {
   --papier: #fff; --inkt: #18251d; --zacht: #5b6a61; --lijn: #d9e2dc;
-  --vrij: #a9dcb4; --vrij-lijn: #8bc799; --bezet: #c9302c; --bezet-rand: #8f1b18;
+  --vrij: #c9e9d0; --vrij-lijn: #b0dabb; --bezet: #cf4a45; --bezet-rand: #b03a36;
   --vandaag: #18251d;
   color-scheme: light;
 }
@@ -12,25 +12,25 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, Roboto, "Segoe UI", sans-serif;
   background: var(--papier); color: var(--inkt);
   height: 100dvh; display: flex; flex-direction: column; max-width: 900px; margin: 0 auto;
-  padding: env(safe-area-inset-top) max(6px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px, env(safe-area-inset-left));
+  padding: calc(env(safe-area-inset-top) + 12px) max(18px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 12px) max(14px, env(safe-area-inset-left));
   -webkit-text-size-adjust: 100%; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
 button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
 :focus-visible { outline: 3px solid #1c62c4; outline-offset: 2px; }
 
-header { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; }
-#titel { font-size: 21px; font-weight: 700; text-align: center; line-height: 1.15; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 0 0 12px; }
+#titel { font-size: 19px; font-weight: 700; text-align: center; line-height: 1.15; }
 #titel small { display: block; font-size: 14px; font-weight: 500; color: var(--zacht); }
-.pijl { width: 56px; height: 48px; font-size: 38px; line-height: 1; border-radius: 12px; background: #eef3ef; padding-bottom: 6px; }
+.pijl { width: 48px; height: 44px; font-size: 32px; line-height: 1; border-radius: 12px; background: #eef3ef; padding-bottom: 6px; }
 
-main { flex: 1; min-height: 440px; display: flex; gap: 4px; }
+main { flex: 1; min-height: 400px; display: flex; gap: 4px; }
 .uren { width: 24px; flex: none; display: flex; flex-direction: column; }
 .uren .kop { visibility: hidden; }
 .uren .as { flex: 1; position: relative; }
 .uren i { position: absolute; right: 3px; transform: translateY(-50%); font: 600 13px/1 inherit; font-style: normal; font-size: 13px; font-weight: 600; color: var(--zacht); font-variant-numeric: tabular-nums; }
 .dag { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.kop { display: block; width: 100%; padding: 3px 0; border-radius: 8px; font-size: 14px; font-weight: 600; line-height: 1.15; text-align: center; margin-bottom: 2px; }
-.kop b { display: block; font-size: 17px; }
+.kop { display: block; width: 100%; padding: 3px 0; border-radius: 8px; font-size: 13px; font-weight: 600; line-height: 1.15; text-align: center; margin-bottom: 2px; }
+.kop b { display: block; font-size: 16px; }
 .vandaag .kop { background: var(--vandaag); color: #fff; }
 .namen { display: flex; gap: 1px; height: 20px; }
 .namen span { flex: 1; text-align: center; font-size: 14px; line-height: 20px; color: var(--zacht); }
@@ -58,15 +58,15 @@ main { flex: 1; min-height: 440px; display: flex; gap: 4px; }
 .groot .blok::before { display: none; }
 .groot .blok span { display: block; padding: 0 7px; font-size: 14px; font-weight: 600; line-height: 1.15; overflow-wrap: anywhere; }
 
-footer { min-height: 50px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 6px 4px; }
+footer { min-height: 50px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 6px; }
 #uitleg { flex: 1; min-width: 0; font-size: 15px; line-height: 1.25; color: var(--zacht); }
 #uitleg b { color: var(--inkt); }
-#terug { flex: none; background: var(--inkt); color: #fff; font-size: 17px; font-weight: 700; border-radius: 12px; padding: 11px 16px; }
+#terug { flex: none; background: var(--inkt); color: #fff; font-size: 16px; font-weight: 700; border-radius: 12px; padding: 11px 12px; }
 
-#maand { flex: none; background: #eef3ef; font-size: 17px; font-weight: 700; border-radius: 12px; padding: 11px 14px; }
+#maand { flex: none; background: #eef3ef; font-size: 16px; font-weight: 700; border-radius: 12px; padding: 11px 12px; }
 main.maand { display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: 28px repeat(6, 1fr); }
 .maand span { text-align: center; font-size: 16px; font-weight: 600; color: var(--zacht); align-self: center; }
-.maand button { min-width: 0; padding: 0; font-size: 22px; font-weight: 700; border-radius: 10px; background: #eef3ef; font-variant-numeric: tabular-nums; }
+.maand button { min-width: 0; padding: 0; font-size: 19px; font-weight: 600; border-radius: 10px; background: #eef3ef; font-variant-numeric: tabular-nums; }
 .maand button.buiten { background: none; color: var(--zacht); font-weight: 500; }
 .maand button.nu { background: var(--vandaag); color: #fff; }
 
