@@ -1,0 +1,1 @@
+{"name":"agenda-mama","private":true,"type":"module","scripts":{"start":"node test/server.mjs"},"devDependencies":{"@electric-sql/pglite":"^0.6.1"}}

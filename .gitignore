@@ -1,0 +1,4 @@
+node_modules/
+GEHEIM*
+.DS_Store
+supabase/.temp/

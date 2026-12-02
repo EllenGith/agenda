@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff">
+<!-- Bewust geen manifest: zo bewaart het startscherm de persoonlijke link. -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Agenda">
+<link rel="apple-touch-icon" href="icoon.png">
+<link rel="icon" href="icoon.png">
+<title>Agenda Mama &amp; Ellen</title>
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+<header>
+  <button id="vorige" class="pijl" aria-label="Vorige">‹</button>
+  <div id="titel" aria-live="polite"></div>
+  <button id="volgende" class="pijl" aria-label="Volgende">›</button>
+</header>
+<main id="rooster"></main>
+<footer>
+  <span id="uitleg"></span>
+  <a id="herinner" href="herinnering.ics" target="_blank" rel="noopener" hidden>Herinnering aanzetten</a>
+  <button id="terug" hidden></button>
+</footer>
+
+<div id="bel" hidden></div>
+<div id="melding" role="status" hidden><span></span><button></button></div>
+
+<dialog id="kaart">
+  <h2 id="k-wie" tabindex="-1"></h2>
+  <p id="k-dag"></p>
+  <p id="k-uren"></p>
+  <div id="k-bewerk">
+    <div class="uur"><span>Van</span><button data-u="van" data-d="-1" aria-label="Begin vroeger">−</button><b id="k-van"></b><button data-u="van" data-d="1" aria-label="Begin later">+</button></div>
+    <div class="uur"><span>Tot</span><button data-u="tot" data-d="-1" aria-label="Einde vroeger">−</button><b id="k-tot"></b><button data-u="tot" data-d="1" aria-label="Einde later">+</button></div>
+    <label for="k-notitie">Notitie</label>
+    <textarea id="k-notitie" rows="2" maxlength="300" placeholder="Wat is er dan?"></textarea>
+  </div>
+  <p id="k-lees"></p>
+  <button id="k-klaar">Klaar</button>
+  <button id="k-vrij">Weer vrij maken</button>
+</dialog>
+
+<section id="welkom" hidden>
+  <h1>Agenda</h1>
+  <p id="w-tekst">Open de link die je gekregen hebt. Of plak ze hier:</p>
+  <form><input id="w-link" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Jouw link"><button>Openen</button></form>
+</section>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
